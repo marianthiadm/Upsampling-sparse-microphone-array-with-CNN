@@ -32,8 +32,8 @@ class FreqDependentConv1D(nn.Module):
 class ChannelLayerNorm(nn.Module):
     """
     Applies LayerNorm over the channel dimension (C) for each time-frequency bin.
-    Input shape: [B, C, T, F]
-    Output shape: [B, C, T, F]
+    Input shape: [B, C, F, T]
+    Output shape: [B, C, F, T]
     """
     def __init__(self, C, eps=1e-5, elementwise_affine=True):
         super().__init__()
