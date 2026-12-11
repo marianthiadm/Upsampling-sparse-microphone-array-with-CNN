@@ -3,12 +3,7 @@ import torch.nn as nn
 import einops
 
 class FreqDependentConv1D(nn.Module):
-    """ Applies a 1D convolution across time different for every frequency.
-    
-    Same parameters as torch.nn.Conv1D (though I haven't tested it using different stride,
-    padding, and dilation) with the addition of `freqs`, which should be equal to the
-    number of frequencies (i.e, the number of independent 1D convolutions).
-    
+    """ Applies a 1D convolution across time different for every frequency.   
     Shape:
         - Input: [B, Cin, F, Tin]
         - Output: [B, Cout, F, Tout], where Tout is determined by the kernel size, padding, and so on.
