@@ -10,8 +10,8 @@ class FreqDependentConv1D(nn.Module):
     number of frequencies (i.e, the number of independent 1D convolutions).
     
     Shape:
-        - Input: [B, Cin, Tin, F]
-        - Output: [B, Cout, Tout, F], where Tout is determined by the kernel size, padding, and so on.
+        - Input: [B, Cin, F, Tin]
+        - Output: [B, Cout, F, Tout], where Tout is determined by the kernel size, padding, and so on.
     """
     def __init__(self, in_channels, out_channels, kernel_size,freqs=257 , stride=1, padding=0, dilation=1, 
                  bias=True, padding_mode='zeros', device=None, dtype=None):
